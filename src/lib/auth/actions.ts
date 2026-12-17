@@ -47,7 +47,7 @@ async function getOrigin(): Promise<string> {
 function normalizeSupabaseError(message: string): string {
   const lower = message.toLowerCase();
   if (lower.includes("invalid login credentials")) {
-    return "Incorrect email or password. Double-check your credentials or sign in with a one-time code.";
+    return "Incorrect email or password. Double-check your credentials or reset your password.";
   }
   if (lower.includes("token has expired or is invalid") || lower.includes("otp_expired")) {
     return "That 6-digit code is invalid or has expired. Request a fresh code below.";
@@ -212,56 +212,6 @@ export async function signInWithPasswordAction(
   };
 }
 
-export async function sendLoginOtpAction(
-  values: EmailOnlyInput,
-  nextPath?: string | null
-): Promise<AuthActionResult> {
-  const parsed = emailOnlySchema.safeParse(values);
-  if (!parsed.success) {
-    return {
-      success: false,
-      error: parsed.error.issues[0]?.message ?? "Enter a valid email address.",
-    };
-  }
-
-  if (!isSupabaseConfigured()) {
-    return { success: false, error: MISSING_CONFIG_ERROR };
-  }
-
-  const { email } = parsed.data;
-  const supabase = await createClient();
-
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      shouldCreateUser: false,
-    },
-  });
-
-  if (error) {
-    return {
-      success: false,
-      error: normalizeSupabaseError(error.message),
-    };
-  }
-
-  const params = new URLSearchParams({
-    email,
-    type: "email",
-  });
-  const safeNext = sanitizeNextPath(nextPath);
-  if (safeNext !== "/dashboard") {
-    params.set("next", safeNext);
-  }
-
-  return {
-    success: true,
-    email,
-    redirectTo: `/verify-otp?${params.toString()}`,
-    message: "A 6-digit sign-in code is on its way to your email.",
-  };
-}
-
 export async function sendPasswordResetOtpAction(
   values: EmailOnlyInput
 ): Promise<AuthActionResult> {
@@ -334,22 +284,6 @@ export async function verifyOtpAction(
   });
 
   if (error) {
-    // Fallback for projects where signInWithOtp generated a magiclink-typed OTP token
-    if (type === "email") {
-      const fallback = await supabase.auth.verifyOtp({
-        email,
-        token,
-        type: "magiclink",
-      });
-      if (!fallback.error) {
-        revalidatePath("/", "layout");
-        return {
-          success: true,
-          redirectTo: sanitizeNextPath(nextPath),
-        };
-      }
-    }
-
     return {
       success: false,
       error: normalizeSupabaseError(error.message),
@@ -400,16 +334,6 @@ export async function resendOtpAction(payload: {
       email,
       options: {
         emailRedirectTo: `${origin}/auth/callback?next=/dashboard`,
-      },
-    });
-    if (error) {
-      return { success: false, error: normalizeSupabaseError(error.message) };
-    }
-  } else if (type === "email") {
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        shouldCreateUser: false,
       },
     });
     if (error) {

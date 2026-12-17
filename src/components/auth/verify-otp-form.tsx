@@ -50,15 +50,6 @@ const FLOW_COPY: Record<
     backHref: "/signup",
     backLabel: "Use a different email",
   },
-  email: {
-    eyebrow: "ONE-TIME SIGN IN",
-    heading: "Enter your sign-in code.",
-    description:
-      "Check your inbox for the 6-digit code to access your FolioPage workspace.",
-    submitLabel: "Verify & sign in",
-    backHref: "/login",
-    backLabel: "Back to sign in",
-  },
   recovery: {
     eyebrow: "PASSWORD RECOVERY",
     heading: "Verify your recovery code.",

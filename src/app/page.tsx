@@ -47,7 +47,7 @@ const FAQS = [
   },
   {
     q: "How does account security and OTP verification work?",
-    a: "Accounts use production Supabase Auth with 6-digit email OTP verification across sign-up confirmation, passwordless one-time sign-in codes, and password recovery.",
+    a: "Accounts use production Supabase Auth with 6-digit email OTP verification for sign-up confirmation and password recovery.",
   },
 ];
 

@@ -44,7 +44,7 @@ export const emailOnlySchema = z.object({
   email: z.string().trim().email("Enter a valid email address"),
 });
 
-export const otpFlowTypeSchema = z.enum(["signup", "email", "recovery"]);
+export const otpFlowTypeSchema = z.enum(["signup", "recovery"]);
 
 export const verifyOtpSchema = z.object({
   email: z.string().trim().email("Missing valid email address"),

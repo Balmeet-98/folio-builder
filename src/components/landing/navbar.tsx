@@ -57,7 +57,7 @@ export function Navbar({ isAuthenticated }: NavbarProps) {
   const quickLinks = [
     ...NAV_ITEMS,
     { label: "Claim your page", href: "/signup", hint: "Reserve foliopage.co/handle" },
-    { label: "Sign in", href: "/login", hint: "Password or 6-digit email OTP" },
+    { label: "Sign in", href: "/login", hint: "Email and password" },
     { label: "Reset password", href: "/forgot-password", hint: "6-digit recovery code" },
   ].filter(
     (item) =>
