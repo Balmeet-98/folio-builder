@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
+// Self-hosted so production builds do not download Google Fonts.
+const instrumentSans = localFont({
+  src: "../fonts/instrument-sans-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-instrument",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono-latin.woff2",
+  weight: "400 500",
+  style: "normal",
   variable: "--font-code",
-  weight: ["400", "500"],
   display: "swap",
+  fallback: ["ui-monospace", "monospace"],
 });
 
 export const metadata: Metadata = {
