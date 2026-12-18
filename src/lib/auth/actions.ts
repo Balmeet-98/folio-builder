@@ -97,6 +97,20 @@ export async function signUpAction(
   const origin = await getOrigin();
   const supabase = await createClient();
 
+  // Check if a published page already owns this handle (graceful no-op before SQL migration)
+  const { data: takenPage } = await supabase
+    .from("pages")
+    .select("id")
+    .eq("slug", preferredSlug)
+    .maybeSingle();
+
+  if (takenPage) {
+    return {
+      success: false,
+      error: `foliopage.co/${preferredSlug} is already taken. Choose another handle.`,
+    };
+  }
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,

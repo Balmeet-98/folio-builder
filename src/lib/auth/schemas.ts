@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RESERVED_SLUGS } from "@/lib/pages/schema";
 
 export const passwordRule = z
   .string()
@@ -16,6 +17,10 @@ export const slugRule = z
   .regex(
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
     "Use lowercase letters, numbers, and single hyphens only"
+  )
+  .refine(
+    (val) => !(RESERVED_SLUGS as readonly string[]).includes(val),
+    "This page handle is reserved"
   );
 
 export const signUpSchema = z
