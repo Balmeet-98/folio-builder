@@ -377,7 +377,7 @@ export function InteractiveSectionDemo() {
             <div
               role="tablist"
               aria-label="Workspace views"
-              className="mt-2 flex lg:flex-col gap-1 overflow-x-auto"
+              className="mt-2 grid grid-cols-3 gap-1 lg:flex lg:flex-col"
             >
               {(
                 [
@@ -409,7 +409,7 @@ export function InteractiveSectionDemo() {
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors shrink-0",
+                      "flex min-w-0 items-center justify-center gap-1 rounded-[8px] px-1.5 py-2 text-[11px] font-medium transition-colors sm:gap-2 sm:px-2.5 sm:text-xs lg:justify-between",
                       selected
                         ? darkSurface
                           ? "bg-[#222c31] text-white"
@@ -419,9 +419,9 @@ export function InteractiveSectionDemo() {
                           : "text-[#5d686d] hover:text-[#1a2023]"
                     )}
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <Icon className="h-3.5 w-3.5 stroke-[1.75]" />
-                      {tab.label}
+                    <span className="inline-flex min-w-0 items-center gap-1 sm:gap-2">
+                      <Icon className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
+                      <span className="truncate">{tab.label}</span>
                     </span>
                     {"badge" in tab && tab.badge && (
                       <span
@@ -475,7 +475,7 @@ export function InteractiveSectionDemo() {
         <div className="p-4 sm:p-6 space-y-5">
           {/* Stage Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <p
                 className={cn(
                   "text-[10px] font-semibold uppercase tracking-[0.09em]",
@@ -484,7 +484,7 @@ export function InteractiveSectionDemo() {
               >
                 PAGE STRUCTURE / 001
               </p>
-              <h3 className="mt-0.5 text-base sm:text-lg font-medium tracking-[-0.025em]">
+              <h3 className="mt-0.5 break-words text-base font-medium tracking-[-0.025em] sm:text-lg">
                 {studio.title} —{" "}
                 <span
                   className={darkSurface ? "text-[#8e9da4]" : "text-[#6a777e]"}

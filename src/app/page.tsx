@@ -105,18 +105,26 @@ export default async function HomePage() {
 
               <div className="mt-8 flex flex-col items-center gap-3.5">
                 <HeroHandleClaim centered />
-                <div className="flex items-center gap-5 text-xs font-medium text-[#4f5b60]">
+                <div className="flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#4f5b60]">
                   <a
                     href="#how-it-works"
-                    className="inline-flex items-center gap-1 text-[#1a2023] hover:opacity-75 transition-opacity"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[#1a2023] hover:opacity-75 transition-opacity"
                   >
                     <span>How it works</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </a>
-                  <span>·</span>
-                  <span>No canvas editor</span>
-                  <span>·</span>
-                  <span>Live in 5 minutes</span>
+                  <span aria-hidden="true" className="text-[#c5ccce]">
+                    ·
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap">
+                    No canvas editor
+                  </span>
+                  <span aria-hidden="true" className="text-[#c5ccce]">
+                    ·
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap">
+                    Live in 5 minutes
+                  </span>
                 </div>
               </div>
             </div>

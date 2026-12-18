@@ -41,8 +41,8 @@ export function HeroHandleClaim({
         centered && "mx-auto"
       )}
     >
-      <div className="flex h-11 flex-1 items-center rounded-[8px] border border-[#1a2023]/14 bg-[#fefefb]/92 backdrop-blur-xs shadow-[0_2px_10px_rgba(26,32,35,0.04)] focus-within:border-[#1a2023] transition-colors overflow-hidden">
-        <span className="select-none pl-3.5 pr-1 text-[13px] font-medium text-[#5d686d]">
+      <div className="flex h-11 w-full min-w-0 items-stretch overflow-hidden rounded-[8px] border border-[#d6dedf] bg-[#fefefb] transition-colors focus-within:border-[#1a2023]">
+        <span className="flex shrink-0 select-none items-center whitespace-nowrap border-r border-[#dde3e4] bg-[#eff3f1] px-3 text-xs font-medium leading-none text-[#5d686d]">
           foliopage.co/
         </span>
         <input
@@ -54,7 +54,7 @@ export function HeroHandleClaim({
           aria-label="Desired business page handle"
           placeholder={placeholder}
           spellCheck={false}
-          className="h-full w-full bg-transparent pr-3 text-[13.5px] font-medium text-[#1a2023] placeholder:text-[#5d686d]/55 focus:outline-none"
+          className="h-11 min-w-0 flex-1 appearance-none border-0 bg-transparent px-3 py-0 text-[13.5px] font-medium leading-[44px] text-[#1a2023] placeholder:text-[#5d686d]/55 focus:outline-none"
         />
       </div>
 
